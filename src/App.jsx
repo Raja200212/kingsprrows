@@ -23,19 +23,19 @@ import DynamicSeoPage from './pages/DynamicSeoPage';
 
 
 
-// Scroll to top on route change
+// Scroll to top on route change & trigger scroll animations
 function ScrollToTop() {
   const { pathname } = useLocation();
 
   useEffect(() => {
     window.scrollTo(0, 0);
 
-    // Re-initialize intersection observers for scrolled elements
+    // Initialize intersection observer for scroll reveal elements
     const revealElements = document.querySelectorAll('.reveal');
     const observerOptions = {
       root: null,
-      threshold: 0.1,
-      rootMargin: '0px 0px -40px 0px'
+      threshold: 0.05,
+      rootMargin: '0px 0px -20px 0px'
     };
 
     const revealCallback = (entries, observer) => {
@@ -48,7 +48,14 @@ function ScrollToTop() {
     };
 
     const observer = new IntersectionObserver(revealCallback, observerOptions);
-    revealElements.forEach(el => observer.observe(el));
+    revealElements.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight) {
+        el.classList.add('active');
+      } else {
+        observer.observe(el);
+      }
+    });
 
     return () => {
       observer.disconnect();
@@ -56,6 +63,33 @@ function ScrollToTop() {
   }, [pathname]);
 
   return null;
+}
+
+function MainContent() {
+  const { pathname } = useLocation();
+
+  return (
+    <main key={pathname} className="page-fade-enter" style={{ flexGrow: 1 }}>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/services" element={<ServicesPage />} />
+        <Route path="/pricing" element={<PricingPage />} />
+        <Route path="/portfolio" element={<PortfolioPage />} />
+        <Route path="/blog" element={<Blog />} />
+        <Route path="/blog/:slug" element={<BlogDetail />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/seo-services" element={<SeoServices />} />
+        <Route path="/social-media-marketing" element={<SocialMarketing />} />
+        <Route path="/google-business-profile" element={<GoogleBusiness />} />
+        <Route path="/web-development" element={<WebDevelopment />} />
+        <Route path="/whatsapp-marketing" element={<WhatsappMarketing />} />
+        <Route path="/case-studies" element={<CaseStudies />} />
+        <Route path="/industries" element={<Industries />} />
+        <Route path="/:slug" element={<DynamicSeoPage />} />
+      </Routes>
+    </main>
+  );
 }
 
 function App() {
@@ -73,29 +107,8 @@ function App() {
       {/* Navigation Header */}
       <Navbar />
 
-      {/* Main Content Sections */}
-      <main style={{ flexGrow: 1 }}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/services" element={<ServicesPage />} />
-          <Route path="/pricing" element={<PricingPage />} />
-          <Route path="/portfolio" element={<PortfolioPage />} />
-          <Route path="/blog" element={<Blog />} />
-          <Route path="/blog/:slug" element={<BlogDetail />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/seo-services" element={<SeoServices />} />
-          <Route path="/social-media-marketing" element={<SocialMarketing />} />
-          <Route path="/google-business-profile" element={<GoogleBusiness />} />
-          <Route path="/web-development" element={<WebDevelopment />} />
-          <Route path="/whatsapp-marketing" element={<WhatsappMarketing />} />
-          <Route path="/case-studies" element={<CaseStudies />} />
-          <Route path="/industries" element={<Industries />} />
-          <Route path="/:slug" element={<DynamicSeoPage />} />
-        </Routes>
-
-
-      </main>
+      {/* Main Content Sections with Page Animations */}
+      <MainContent />
 
       {/* Professional Footer & Floating WhatsApp Chat Widget */}
       <Footer />

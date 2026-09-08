@@ -132,7 +132,7 @@ export default function Pricing() {
       <div className="container" style={{ maxWidth: '1100px' }}>
         
         {/* Title Header */}
-        <div className="reveal active" style={{ textAlign: 'center', marginBottom: '48px' }}>
+        <div className="reveal" style={{ textAlign: 'center', marginBottom: '48px' }}>
           <span className="badge">Flexible Pricing</span>
           <h2>Transparent Pricing for Every Business</h2>
           <p style={{ maxWidth: '750px', margin: '0 auto', color: 'var(--text-secondary)', fontSize: '1.1rem', lineHeight: '1.5' }}>
@@ -171,7 +171,7 @@ export default function Pricing() {
             {combos.map((combo, idx) => (
               <div 
                 key={idx} 
-                className="glass-card reveal active" 
+                className={`glass-card reveal delay-${(idx % 4) + 1}`} 
                 style={{ 
                   padding: '30px', 
                   display: 'flex', 

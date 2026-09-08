@@ -110,7 +110,7 @@ export default function ToolsShowcase() {
   return (
     <section id="tools" style={{ borderTop: '1px solid rgba(184, 144, 71, 0.15)' }}>
       <div className="container">
-        <div className="reveal active" style={{ textAlign: 'center', marginBottom: '40px' }}>
+        <div className="reveal" style={{ textAlign: 'center', marginBottom: '40px' }}>
           <div className="badge">Interactive Sandboxes</div>
           <p style={{ maxWidth: '600px', margin: '0 auto', color: 'var(--text-secondary)' }}>
             Experience our cloud-based marketing tools in real-time. Test the WhatsApp Panel simulator or calculate your Email campaign ROI below.
@@ -167,7 +167,7 @@ export default function ToolsShowcase() {
         </div>
 
         {/* Sandbox Content */}
-        <div className="reveal active">
+        <div className="reveal">
           {activeTool === 'whatsapp' ? (
             /* WHATSAPP SANDBOX */
             <div className="grid-2" style={{ gap: '32px' }}>

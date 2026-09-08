@@ -172,7 +172,7 @@ export default function Home() {
             gap: '24px' 
           }} className="process-grid">
             {processSteps.map((step, idx) => (
-              <div key={idx} className="glass-card" style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '12px', textAlign: 'left', position: 'relative' }}>
+              <div key={idx} className={`glass-card reveal reveal-scale delay-${(idx % 4) + 1}`} style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '12px', textAlign: 'left', position: 'relative' }}>
                 <span style={{
                   fontSize: '2.5rem',
                   fontWeight: 900,
@@ -193,7 +193,7 @@ export default function Home() {
       {/* 6. Industries We Serve Section */}
       <section style={{ padding: '80px 0', borderTop: '1px solid rgba(184, 144, 71, 0.1)' }}>
         <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: '40px' }}>
+          <div style={{ textAlign: 'center', marginBottom: '40px' }} className="reveal">
             <span className="badge">Niche Expertise</span>
             <h2>Industries We Serve</h2>
             <p style={{ maxWidth: '600px', margin: '0 auto', color: 'var(--text-secondary)' }}>
@@ -212,7 +212,7 @@ export default function Home() {
             {industries.map((ind, idx) => (
               <div 
                 key={idx} 
-                className="glass-card" 
+                className={`glass-card reveal delay-${(idx % 4) + 1}`} 
                 style={{ 
                   padding: '10px 20px', 
                   borderRadius: '9999px',
@@ -233,7 +233,7 @@ export default function Home() {
       {/* 7. Recent Projects Section */}
       <section style={{ padding: '80px 0', background: 'rgba(184, 144, 71, 0.02)', borderTop: '1px solid rgba(184, 144, 71, 0.1)' }}>
         <div className="container">
-          <div style={{ textAlign: 'center', marginBottom: '48px' }}>
+          <div style={{ textAlign: 'center', marginBottom: '48px' }} className="reveal">
             <span className="badge">Portfolio Preview</span>
             <h2>Delivering Success Across Industries</h2>
             <p style={{ maxWidth: '600px', margin: '0 auto', color: 'var(--text-secondary)' }}>
@@ -247,7 +247,7 @@ export default function Home() {
             gap: '24px' 
           }}>
             {recentProjects.map((proj, idx) => (
-              <div key={idx} className="glass-card" style={{ display: 'flex', flexDirection: 'column', gap: '10px', textAlign: 'left', padding: '24px' }}>
+              <div key={idx} className={`glass-card reveal delay-${(idx % 3) + 1}`} style={{ display: 'flex', flexDirection: 'column', gap: '10px', textAlign: 'left', padding: '24px' }}>
                 <span style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--secondary)' }}>Project Highlight</span>
                 <h3 style={{ fontSize: '1.15rem', fontWeight: 750 }}>{proj.title}</h3>
                 <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: '1.4' }}>{proj.desc}</p>
@@ -260,14 +260,14 @@ export default function Home() {
       {/* 8. What Our Clients Say (Testimonials) Section */}
       <section style={{ padding: '80px 0', borderTop: '1px solid rgba(184, 144, 71, 0.1)' }}>
         <div className="container" style={{ maxWidth: '900px' }}>
-          <div style={{ textAlign: 'center', marginBottom: '48px' }}>
+          <div style={{ textAlign: 'center', marginBottom: '48px' }} className="reveal">
             <span className="badge">Reviews</span>
             <h2>What Our Clients Say</h2>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '24px' }}>
             {testimonials.map((test, idx) => (
-              <div key={idx} className="glass-card" style={{ padding: '28px', display: 'flex', flexDirection: 'column', justifyGap: '16px', textAlign: 'left' }}>
+              <div key={idx} className={`glass-card reveal delay-${(idx % 3) + 1}`} style={{ padding: '28px', display: 'flex', flexDirection: 'column', justifyGap: '16px', textAlign: 'left' }}>
                 <p style={{ fontSize: '0.9rem', fontStyle: 'italic', color: 'var(--text-secondary)', lineHeight: '1.5', flexGrow: 1 }}>
                   "{test.quote}"
                 </p>

@@ -94,7 +94,7 @@ export default function Services() {
       }} />
 
       <div className="container">
-        <div className="reveal active" style={{ textAlign: 'center', marginBottom: '48px' }}>
+        <div className="reveal" style={{ textAlign: 'center', marginBottom: '48px' }}>
           <div className="badge">Our Expertise</div>
           <h2>Transformative Digital Solutions</h2>
           <p style={{ maxWidth: '600px', margin: '0 auto', color: 'var(--text-secondary)' }}>
@@ -121,7 +121,7 @@ export default function Services() {
         {/* Services Cards Grid */}
         <div className="grid-3" style={{ minHeight: '450px' }}>
           {(activeTab === 'marketing' ? marketingServices : devServices).map((service, idx) => (
-            <div key={idx} className="glass-card reveal active" style={{
+            <div key={idx} className={`glass-card reveal delay-${(idx % 3) + 1}`} style={{
               display: 'flex',
               flexDirection: 'column',
               textAlign: 'left',

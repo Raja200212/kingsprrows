@@ -46,7 +46,7 @@ export default function Portfolio() {
   return (
     <section id="portfolio" style={{ borderTop: '1px solid rgba(184, 144, 71, 0.15)', background: 'transparent' }}>
       <div className="container">
-        <div className="reveal active" style={{ textAlign: 'center', marginBottom: '48px' }}>
+        <div className="reveal" style={{ textAlign: 'center', marginBottom: '48px' }}>
           <div className="badge">Featured Work</div>
           <h2>Designed to Perform</h2>
           <p style={{ maxWidth: '600px', margin: '0 auto', color: 'var(--text-secondary)' }}>
@@ -59,7 +59,7 @@ export default function Portfolio() {
           {projects.map((project, idx) => (
             <div 
               key={idx} 
-              className="glass-card reveal active"
+              className={`glass-card reveal delay-${(idx % 2) + 1}`}
               onMouseEnter={() => setHoveredIndex(idx)}
               onMouseLeave={() => setHoveredIndex(null)}
               style={{
