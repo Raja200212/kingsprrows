@@ -19,6 +19,8 @@ import WhatsappMarketing from './pages/WhatsappMarketing';
 import BlogDetail from './pages/BlogDetail';
 import CaseStudies from './pages/CaseStudies';
 import Industries from './pages/Industries';
+import ClientLogin from './pages/ClientLogin';
+import ServiceDetail from './pages/ServiceDetail';
 import DynamicSeoPage from './pages/DynamicSeoPage';
 
 
@@ -86,6 +88,14 @@ function MainContent() {
         <Route path="/whatsapp-marketing" element={<WhatsappMarketing />} />
         <Route path="/case-studies" element={<CaseStudies />} />
         <Route path="/industries" element={<Industries />} />
+        <Route path="/client-login" element={<ClientLogin />} />
+        <Route path="/website" element={<ServiceDetail serviceKey="website" />} />
+        <Route path="/app-development" element={<ServiceDetail serviceKey="app-development" />} />
+        <Route path="/windows-software" element={<ServiceDetail serviceKey="windows-software" />} />
+        <Route path="/social-media-management" element={<ServiceDetail serviceKey="social-media-management" />} />
+        <Route path="/personal-brand" element={<ServiceDetail serviceKey="personal-brand" />} />
+        <Route path="/advertisement" element={<ServiceDetail serviceKey="advertisement" />} />
+        <Route path="/promotion" element={<ServiceDetail serviceKey="promotion" />} />
         <Route path="/:slug" element={<DynamicSeoPage />} />
       </Routes>
     </main>

@@ -1,34 +1,14 @@
 import React, { useState } from 'react';
-import { Send, Zap, MessageCircle, X, ChevronRight, Mail, Phone, MapPin, Globe, ChevronDown, ChevronUp } from 'lucide-react';
+import { Zap, ChevronRight, Mail, Phone, MapPin, Globe, ChevronDown, ChevronUp } from 'lucide-react';
 import logoImg from '../assets/logo.webp';
 import { Link } from 'react-router-dom';
 
 export default function Footer() {
-  const [showChat, setShowChat] = useState(false);
-  const [chatMessage, setChatMessage] = useState('');
-  const [chatSent, setChatSent] = useState(false);
   const [showDirectory, setShowDirectory] = useState(false);
-
-  // Handle WhatsApp Widget Click / Message Send
-  const handleChatSubmit = (e) => {
-    e.preventDefault();
-    if (!chatMessage.trim()) return;
-    setChatSent(true);
-    setChatMessage('');
-    
-    // Simulate redirection to whatsapp or a success notification
-    setTimeout(() => {
-      alert(`Simulated Action: Opening WhatsApp chat. Message sent: "${chatMessage}"`);
-      setChatSent(false);
-      setShowChat(false);
-    }, 1200);
-  };
 
   return (
     <footer id="contact" style={{
-      background: 'rgba(255, 255, 255, 0.45)',
-      backdropFilter: 'blur(20px)',
-      WebkitBackdropFilter: 'blur(20px)',
+      background: 'var(--footer-bg)',
       borderTop: '1px solid rgba(184, 144, 71, 0.15)',
       padding: '60px 0 30px 0',
       position: 'relative'
@@ -48,19 +28,22 @@ export default function Footer() {
             alignItems: 'center',
             gap: '8px',
             textDecoration: 'none',
-            color: 'var(--text-primary)',
+            color: '#ffffff',
             fontFamily: 'var(--heading)',
             fontWeight: 800,
             fontSize: '1.3rem'
           }}>
-          <img src={logoImg} alt="KingSparrow Emblem" loading="lazy" width="32" height="32" style={{
-            height: '32px',
-            width: 'auto',
-            objectFit: 'contain'
+          <img src={logoImg} alt="KingSparrow Emblem" loading="lazy" width="44" height="44" style={{
+            height: '44px',
+            width: '44px',
+            objectFit: 'cover',
+            borderRadius: '6px',
+            background: '#ffffff',
+            padding: '4px'
           }} />
-          <span>King<span className="text-gradient-purple">Sparrow</span></span>
+          <span>KingSparrow</span>
           </Link>
-          <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
+          <p style={{ fontSize: '0.85rem', color: '#ffffff' }}>
             Empowering modern businesses with high-converting SEO marketing campaigns, WhatsApp broadcast software, and custom desktop and mobile-responsive website portals.
           </p>
           <div style={{ display: 'flex', gap: '10px', marginTop: '12px' }}>
@@ -81,7 +64,7 @@ export default function Footer() {
 
         {/* Col 2: Services Quick Links */}
         <div>
-          <h4 style={{ fontSize: '1rem', color: 'var(--text-primary)', marginBottom: '16px' }}>Services</h4>
+          <h4 style={{ fontSize: '1rem', color: 'var(--footer-heading)', marginBottom: '16px' }}>Services</h4>
           <ul style={listStyle}>
             <li><Link to="/seo-services" style={linkStyle}><ChevronRight size={12} /> Search Engine Optimization</Link></li>
             <li><Link to="/social-media-marketing" style={linkStyle}><ChevronRight size={12} /> Social Media Marketing</Link></li>
@@ -92,7 +75,7 @@ export default function Footer() {
 
         {/* Col 3: Core Tools */}
         <div>
-          <h4 style={{ fontSize: '1rem', color: 'var(--text-primary)', marginBottom: '16px' }}>Specialist Products</h4>
+          <h4 style={{ fontSize: '1rem', color: 'var(--footer-heading)', marginBottom: '16px' }}>Specialist Products</h4>
           <ul style={listStyle}>
             <li><Link to="/whatsapp-marketing" style={linkStyle}><ChevronRight size={12} /> WhatsApp Broadcaster</Link></li>
             <li><Link to="/services" style={linkStyle}><ChevronRight size={12} /> Email ROI Planner</Link></li>
@@ -104,10 +87,10 @@ export default function Footer() {
 
         {/* Col 4: Contact */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-          <h4 style={{ fontSize: '1rem', color: 'var(--text-primary)', marginBottom: '4px' }}>Get In Touch</h4>
+          <h4 style={{ fontSize: '1rem', color: 'var(--footer-heading)', marginBottom: '4px' }}>Get In Touch</h4>
           <div style={contactItemStyle}><Mail size={14} style={{ color: 'var(--primary)' }} /> <span>contact.kingsparrow@gmail.com</span></div>
           <div style={contactItemStyle}><MapPin size={14} style={{ color: '#ef4444' }} /> <span>Dindigul Bypass Road, Tamil Nadu, India</span></div>
-          <div style={contactItemStyle}><Globe size={14} style={{ color: 'var(--text-muted)' }} /> <span>www.kingsparrows.in</span></div>
+          <div style={contactItemStyle}><Globe size={14} style={{ color: '#ffffff' }} /> <span>www.kingsparrows.in</span></div>
         </div>
 
       </div>
@@ -132,14 +115,14 @@ export default function Footer() {
             alignItems: 'center',
             cursor: 'pointer',
             padding: '10px 0',
-            color: 'var(--text-primary)',
+            color: 'var(--footer-heading)',
             outline: 'none'
           }}
         >
-          <span style={{ fontSize: '0.9rem', fontWeight: '800', letterSpacing: '0.03em', textTransform: 'uppercase', color: 'var(--text-primary)' }}>
+          <span style={{ fontSize: '0.9rem', fontWeight: '800', letterSpacing: '0.03em', textTransform: 'uppercase', color: 'var(--footer-heading)' }}>
             Our Network & Solutions Directory
           </span>
-          <span style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.82rem', color: 'var(--primary)', fontWeight: '750' }}>
+          <span style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.82rem', color: '#ffffff', fontWeight: '750' }}>
             {showDirectory ? 'Hide Directory' : 'Show Directory'}
             {showDirectory ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
           </span>
@@ -210,25 +193,29 @@ export default function Footer() {
         flexWrap: 'wrap',
         gap: '16px'
       }}>
-        <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+        <p style={{ fontSize: '0.8rem', color: '#ffffff' }}>
           © {new Date().getFullYear()} KingSparrow Technologies. All rights reserved.
         </p>
         <div style={{ display: 'flex', gap: '20px' }}>
-          <a href="#" style={{ fontSize: '0.8rem', color: 'var(--text-muted)', textDecoration: 'none' }}>Privacy Policy</a>
-          <a href="#" style={{ fontSize: '0.8rem', color: 'var(--text-muted)', textDecoration: 'none' }}>Terms of Service</a>
+          <a href="#" style={{ fontSize: '0.8rem', color: '#ffffff', textDecoration: 'none' }}>Privacy Policy</a>
+          <a href="#" style={{ fontSize: '0.8rem', color: '#ffffff', textDecoration: 'none' }}>Terms of Service</a>
         </div>
       </div>
 
-      {/* FLOATING WHATSAPP CHAT WIDGET */}
+      {/* Floating contact actions */}
       <div style={{
         position: 'fixed',
         bottom: '30px',
         right: '30px',
-        zIndex: 999
+        zIndex: 999,
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '12px'
       }}>
-        {/* Toggle Button */}
-        <button 
-          onClick={() => setShowChat(!showChat)}
+        <a
+          href="https://wa.me/918903959381?text=Hi%20KingSparrow,%20I%27d%20like%20to%20know%20more%20about%20your%20services."
+          target="_blank"
+          rel="noopener noreferrer"
           style={{
             width: '60px',
             height: '60px',
@@ -241,150 +228,37 @@ export default function Footer() {
             alignItems: 'center',
             justifyContent: 'center',
             boxShadow: '0 8px 30px rgba(37, 211, 102, 0.4)',
-            transition: 'all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)'
+            transition: 'all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+            textDecoration: 'none'
           }}
-          className="whatsapp-float-btn"
-          aria-label="Open WhatsApp Chat Support"
+          className="contact-float-btn"
+          aria-label="Chat with KingSparrow on WhatsApp"
         >
-          {showChat ? <X size={26} /> : <MessageCircle size={26} />}
-        </button>
+          <WhatsAppIcon size={26} />
+        </a>
 
-        {/* Chat Drawer Window */}
-        {showChat && (
-          <div className="glass-card" style={{
-            position: 'absolute',
-            bottom: '80px',
-            right: 0,
-            width: '320px',
-            padding: 0,
-            borderRadius: '16px',
-            overflow: 'hidden',
-            border: '1px solid rgba(184, 144, 71, 0.25)',
-            background: 'rgba(255, 255, 255, 0.85)',
-            textAlign: 'left',
-            animation: 'slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards'
-          }}>
-            {/* Header */}
-            <div style={{
-              background: 'linear-gradient(135deg, #128c7e 0%, #25d366 100%)',
-              padding: '16px',
-              color: '#fff',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '12px'
-            }}>
-              <div style={{ position: 'relative' }}>
-                <div style={{
-                  width: '40px',
-                  height: '40px',
-                  borderRadius: '50%',
-                  background: 'rgba(255, 255, 255, 0.2)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  fontSize: '1.2rem',
-                  fontWeight: 'bold'
-                }}>
-                  👑
-                </div>
-                <span style={{
-                  position: 'absolute',
-                  bottom: 0,
-                  right: 0,
-                  width: '10px',
-                  height: '10px',
-                  borderRadius: '50%',
-                  background: '#4ade80',
-                  border: '2px solid rgba(255, 255, 255, 0.85)'
-                }} />
-              </div>
-              <div>
-                <h4 style={{ fontSize: '0.9rem', color: '#fff', fontWeight: 700 }}>KingSparrow Agent</h4>
-                <p style={{ fontSize: '0.7rem', color: 'rgba(255, 255, 255, 0.8)' }}>Online • Strategy Team</p>
-              </div>
-            </div>
-
-            {/* Message Body */}
-            <div style={{
-              padding: '16px',
-              maxHeight: '200px',
-              overflowY: 'auto',
-              background: 'radial-gradient(circle at center, #fcfefe 0%, #f0fdf4 100%)',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '12px'
-            }}>
-              <div style={{
-                background: '#ffffff',
-                border: '1px solid rgba(184, 144, 71, 0.15)',
-                borderRadius: '8px',
-                padding: '10px 12px',
-                fontSize: '0.8rem',
-                color: 'var(--text-secondary)',
-                alignSelf: 'flex-start',
-                maxWidth: '90%'
-              }}>
-                Hello! Thanks for checking out KingSparrow. Type a quick description of your digital marketing or website app needs, and let's coordinate!
-              </div>
-
-              {chatSent && (
-                <div style={{
-                  background: '#dcf8c6',
-                  border: '1px solid rgba(37, 211, 102, 0.2)',
-                  borderRadius: '8px',
-                  padding: '10px 12px',
-                  fontSize: '0.8rem',
-                  color: '#075e54',
-                  alignSelf: 'flex-end',
-                  maxWidth: '90%'
-                }}>
-                  Connecting to API ... 🚀
-                </div>
-              )}
-            </div>
-
-            {/* Send Input */}
-            <form onSubmit={handleChatSubmit} style={{
-              borderTop: '1px solid rgba(184, 144, 71, 0.15)',
-              padding: '12px',
-              display: 'flex',
-              gap: '8px',
-              background: 'rgba(255, 255, 255, 0.65)'
-            }}>
-              <input 
-                type="text" 
-                placeholder="Type your project description..." 
-                value={chatMessage}
-                onChange={(e) => setChatMessage(e.target.value)}
-                style={{
-                  flexGrow: 1,
-                  background: '#ffffff',
-                  border: '1px solid rgba(184, 144, 71, 0.15)',
-                  borderRadius: '9999px',
-                  padding: '8px 14px',
-                  color: 'var(--text-primary)',
-                  outline: 'none',
-                  fontSize: '0.8rem'
-                }}
-                aria-label="Type your project description"
-              />
-              <button type="submit" style={{
-                background: '#25d366',
-                border: 'none',
-                width: '32px',
-                height: '32px',
-                borderRadius: '50%',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: '#fff',
-                cursor: 'pointer'
-              }}>
-                <Send size={14} />
-              </button>
-            </form>
-          </div>
-        )}
+        <a
+          href="tel:+918903959381"
+          style={{
+            width: '60px',
+            height: '60px',
+            borderRadius: '50%',
+            background: 'var(--button-bg)',
+            color: '#fff',
+            border: 'none',
+            cursor: 'pointer',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            boxShadow: '0 8px 30px rgba(184, 144, 71, 0.4)',
+            transition: 'all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+            textDecoration: 'none'
+          }}
+          className="contact-float-btn"
+          aria-label="Call KingSparrow"
+        >
+          <Phone size={26} />
+        </a>
       </div>
 
       {/* Embed responsive media styles */}
@@ -393,10 +267,11 @@ export default function Footer() {
           display: grid !important;
           grid-template-columns: repeat(4, 1fr) !important;
         }
+
         .footer-bottom {
           display: flex !important;
         }
-        .whatsapp-float-btn:hover {
+        .contact-float-btn:hover {
           transform: scale(1.1);
         }
         .social-link {
@@ -452,7 +327,7 @@ const listStyle = {
 };
 
 const linkStyle = {
-  color: 'var(--text-muted)',
+  color: '#ffffff',
   textDecoration: 'none',
   fontSize: '0.85rem',
   display: 'flex',
@@ -466,13 +341,13 @@ const contactItemStyle = {
   alignItems: 'center',
   gap: '10px',
   fontSize: '0.85rem',
-  color: 'var(--text-secondary)'
+  color: '#ffffff'
 };
 
 const dirHeaderStyle = {
   fontSize: '0.8rem',
   fontWeight: '700',
-  color: 'var(--text-primary)',
+  color: '#ffffff',
   textTransform: 'uppercase',
   letterSpacing: '0.05em',
   marginBottom: '12px'
@@ -489,7 +364,7 @@ const dirListStyle = {
 
 const dirLinkStyle = {
   fontSize: '0.78rem',
-  color: 'var(--text-muted)',
+  color: '#ffffff',
   textDecoration: 'none',
   transition: 'color 0.2s',
   display: 'inline-block'
@@ -567,3 +442,17 @@ const LinkedinIcon = ({ size = 16, ...props }) => (
     <circle cx="4" cy="4" r="2" />
   </svg>
 );
+
+function WhatsAppIcon({ size = 24 }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 448 512"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M380.9 97.1C339 55.2 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.5 68.9 26.7 106.1 26.7h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-156.9zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 4-6.5 4.5-12 1.5-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z" />
+    </svg>
+  );
+}

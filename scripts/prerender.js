@@ -91,6 +91,55 @@ const staticRoutes = [
     h1: 'Social Media Marketing & Paid Ads Agency'
   },
   {
+    path: 'website',
+    title: 'Website Development Services | KingSparrow',
+    description: 'Modern, responsive websites that build trust, showcase your brand, and turn visitors into customers.',
+    canonical: 'https://www.kingsparrows.in/website',
+    h1: 'Website Development'
+  },
+  {
+    path: 'app-development',
+    title: 'App Development Services | KingSparrow',
+    description: 'High-performance Android and iOS applications designed around your users and business workflows.',
+    canonical: 'https://www.kingsparrows.in/app-development',
+    h1: 'App Development'
+  },
+  {
+    path: 'windows-software',
+    title: 'Windows Software Development | KingSparrow',
+    description: 'Custom Windows desktop software that automates work, manages data, and improves productivity.',
+    canonical: 'https://www.kingsparrows.in/windows-software',
+    h1: 'Windows Software'
+  },
+  {
+    path: 'social-media-management',
+    title: 'Social Media Management Services | KingSparrow',
+    description: 'Consistent, engaging social media content and account management that grows your audience and brand trust.',
+    canonical: 'https://www.kingsparrows.in/social-media-management',
+    h1: 'Social Media Management'
+  },
+  {
+    path: 'personal-brand',
+    title: 'Personal Branding Services | KingSparrow',
+    description: 'A clear and memorable personal identity that helps professionals and founders earn trust and stand out.',
+    canonical: 'https://www.kingsparrows.in/personal-brand',
+    h1: 'Personal Brand'
+  },
+  {
+    path: 'advertisement',
+    title: 'Advertisement Services | KingSparrow',
+    description: 'Targeted advertising campaigns that reach the right customers and generate measurable leads and sales.',
+    canonical: 'https://www.kingsparrows.in/advertisement',
+    h1: 'Advertisement'
+  },
+  {
+    path: 'promotion',
+    title: 'Promotion Services | KingSparrow',
+    description: 'Creative promotion campaigns that increase awareness, engagement, and interest in your brand or offer.',
+    canonical: 'https://www.kingsparrows.in/promotion',
+    h1: 'Promotion'
+  },
+  {
     path: 'google-business-profile',
     title: 'Google Business Profile Optimization | Local SEO Dindigul',
     description: 'Dominate local maps. Learn how we configure Google Business Profile listings in Dindigul to secure top ranks for local customers.',
