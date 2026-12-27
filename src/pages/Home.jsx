@@ -1,7 +1,13 @@
 import React, { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
+import { Link } from 'react-router-dom';
 import Hero from '../components/Hero';
 import Services from '../components/Services';
+import websiteServiceImg from '../assets/service-website-color.jpg';
+import digitalMarketingServiceImg from '../assets/service-digital-marketing-color.jpg';
+import telecallingServiceImg from '../assets/service-telecalling-color.jpg';
+import appDevServiceImg from '../assets/service-app-development-color.jpg';
+import billingSoftwareServiceImg from '../assets/service-billing-software-color.jpg';
 import { 
   Check, ArrowRight, HelpCircle, ChevronDown, 
   MessageCircle, Mail, Phone, MapPin, ExternalLink
@@ -18,6 +24,39 @@ export default function Home() {
       setActiveFaq(index);
     }
   };
+
+  const coreServices = [
+    {
+      title: "Website Development",
+      image: websiteServiceImg,
+      alt: "Website Development",
+      to: "/web-development"
+    },
+    {
+      title: "Digital Marketing",
+      image: digitalMarketingServiceImg,
+      alt: "Digital Marketing",
+      to: "/seo-services"
+    },
+    {
+      title: "Telecalling Support",
+      image: telecallingServiceImg,
+      alt: "Telecalling Support",
+      to: "/contact"
+    },
+    {
+      title: "App Development",
+      image: appDevServiceImg,
+      alt: "App Development",
+      to: "/app-development"
+    },
+    {
+      title: "Billing Software",
+      image: billingSoftwareServiceImg,
+      alt: "Billing Software",
+      to: "/windows-software"
+    }
+  ];
 
   const processSteps = [
     { num: "1", name: "Consultation", desc: "We understand your business goals, target audience, and operational challenges." },
@@ -101,14 +140,24 @@ export default function Home() {
       {/* 1. Hero Landing */}
       <Hero />
 
-      {/* 2. Trusted Partner Section */}
-      <section style={{ padding: '80px 0', background: 'rgba(184, 144, 71, 0.02)', borderTop: '1px solid rgba(184, 144, 71, 0.1)' }}>
-        <div className="container" style={{ maxWidth: '900px', textAlign: 'center' }}>
-          <span className="badge">Your Growth Partner</span>
-          <h2 style={{ fontSize: '2rem', marginBottom: '20px' }}>Your Technology Partner for Business Growth</h2>
-          <p style={{ fontSize: '1.1rem', color: 'var(--text-secondary)', lineHeight: '1.6', maxWidth: '800px', margin: '0 auto' }}>
-            Whether you're a startup, small business, or enterprise, we build digital solutions that generate measurable results. From attracting new customers via search and social ads to streamlining your daily operations with custom CRM systems, our team in Dindigul, Tamil Nadu is committed to helping your business grow.
-          </p>
+      {/* 2. Services We Provide */}
+      <section className="core-services-section">
+        <div className="container">
+          <h2 className="core-services-heading">Services We Provide</h2>
+
+          <div className="core-services-grid">
+            {coreServices.map((service) => (
+              <div key={service.title} className="core-service-item">
+                <div className="core-service-circle">
+                  <img src={service.image} alt={service.alt} loading="lazy" />
+                </div>
+                <h3>{service.title}</h3>
+                <Link to={service.to} className="core-service-btn">
+                  Learn More
+                </Link>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -333,7 +382,7 @@ export default function Home() {
       {/* 10. CTA Area: Ready to Grow Your Business? */}
       <section style={{ padding: '80px 0' }}>
         <div className="container" style={{ maxWidth: '850px' }}>
-          <div style={{
+          <div className="home-cta-banner" style={{
             background: 'linear-gradient(135deg, #062c1e 0%, #031810 100%)',
             borderRadius: '32px',
             padding: '50px 40px',
@@ -419,7 +468,7 @@ export default function Home() {
                 <span>View Street View</span> <ExternalLink size={14} />
               </a>
             </div>
-            <div style={{ 
+            <div className="home-map-frame" style={{ 
               overflow: 'hidden', 
               borderRadius: '16px', 
               border: '1px solid rgba(184, 144, 71, 0.15)', 
@@ -450,10 +499,10 @@ export default function Home() {
             </div>
             
             <div className="glass-card" style={{ padding: '20px', display: 'flex', alignItems: 'center', gap: '14px' }}>
-              <Mail style={{ color: 'var(--secondary)' }} size={20} />
-              <div>
+              <Mail style={{ color: 'var(--secondary)', flexShrink: 0 }} size={20} />
+              <div style={{ minWidth: 0 }}>
                 <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>Email Us</span>
-                <p style={{ fontSize: '0.9rem', fontWeight: 700 }}><a href="mailto:contact.kingsparrow@gmail.com" style={{ color: 'var(--text-primary)', textDecoration: 'none' }}>contact.kingsparrow@gmail.com</a></p>
+                <p style={{ fontSize: '0.9rem', fontWeight: 700, overflowWrap: 'anywhere' }}><a href="mailto:contact.kingsparrow@gmail.com" style={{ color: 'var(--text-primary)', textDecoration: 'none' }}>contact.kingsparrow@gmail.com</a></p>
               </div>
             </div>
 

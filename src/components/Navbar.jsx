@@ -63,7 +63,7 @@ export default function Navbar() {
         </div>
       </div>
 
-      <div className="container header-container" style={{
+      <div className="container header-container header-main-bar" style={{
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
@@ -317,11 +317,13 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {isOpen && (
-        <div style={{
+        <div className="mobile-nav-drawer" style={{
           position: 'absolute',
           top: '100%',
           left: 0,
           right: 0,
+          maxHeight: 'calc(100vh - 96px)',
+          overflowY: 'auto',
           background: 'rgba(255, 255, 255, 0.98)',
           backdropFilter: 'blur(16px)',
           borderBottom: '1px solid rgba(13, 34, 64, 0.08)',
@@ -362,8 +364,18 @@ export default function Navbar() {
         }
         .header-container {
           max-width: none;
-          padding-left: 24px;
-          padding-right: 24px;
+          padding-left: 16px;
+          padding-right: 16px;
+        }
+        @media (max-width: 1199px) {
+          .header-main-bar {
+            padding-top: 12px !important;
+            padding-bottom: 12px !important;
+          }
+          .header-scrolled .header-main-bar {
+            padding-top: 8px !important;
+            padding-bottom: 8px !important;
+          }
         }
         .top-contact-bar {
           background: var(--primary);

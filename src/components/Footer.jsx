@@ -203,7 +203,7 @@ export default function Footer() {
       </div>
 
       {/* Floating contact actions */}
-      <div style={{
+      <div className="floating-contact-actions" style={{
         position: 'fixed',
         bottom: '30px',
         right: '30px',
@@ -311,6 +311,15 @@ export default function Footer() {
             flex-direction: column !important;
             align-items: center !important;
             text-align: center !important;
+          }
+          .floating-contact-actions {
+            bottom: 16px !important;
+            right: 16px !important;
+            gap: 10px !important;
+          }
+          .contact-float-btn {
+            width: 48px !important;
+            height: 48px !important;
           }
         }
       `}</style>
